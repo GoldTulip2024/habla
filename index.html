@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#e8590c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Habla – Spanish Lab</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <main id="view"></main>
+    <nav id="tabs">
+      <a href="#home" data-tab="home"><span>🏠</span>Learn</a>
+      <a href="#videos" data-tab="videos"><span>📺</span>Videos</a>
+      <a href="#call" data-tab="call"><span>📞</span>Call</a>
+      <a href="#verbs" data-tab="verbs"><span>🔤</span>Verbs</a>
+      <a href="#settings" data-tab="settings"><span>⚙️</span>Settings</a>
+    </nav>
+  </div>
+  <div id="sheet-bg" hidden></div>
+  <section id="sheet" hidden><div class="grab"></div><div id="sheet-body"></div></section>
+  <div id="toast" hidden></div>
+
+  <script src="grammar.js"></script>
+  <script src="lexicon.js"></script>
+  <script src="lessons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
