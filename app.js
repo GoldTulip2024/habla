@@ -1428,6 +1428,7 @@
     }
     function finishPlacement() {
       markSeen(st.pages.map(p => p.src));
+      scorePages(st.pages, 0).wrong.forEach(w => { const s = w.pg.src; window.__hablaHooks().addCard('test', { q: s.q, opts: s.opts, a: s.a, why: s.why || '', lvl: s.lvl }, 't:' + keyOf(s)); });
       const passedLv = st.placeResults.filter(r => r.right / r.total >= 0.67).map(r => r.lvl);
       const est = passedLv.length ? passedLv[passedLv.length - 1] : 'Below A1';
       const nextLv = LEVELS[Math.min(LEVELS.length - 1, LEVELS.indexOf(est) + 1)];
