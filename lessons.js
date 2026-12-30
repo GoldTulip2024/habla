@@ -109,7 +109,7 @@
     emoji: '🧳', level: 'Básico', focus: 'present · preterite · ir a · ustedes',
     desc: 'An American guy named Sam shows up at Ana and Lola\'s apartment. Their neighbor Pablo is jealous. Inspired by "Extra en Español" – rewritten in Latin American Spanish (the real show is filmed in Spain).',
     chars: [
-      { name: 'Ana', color: '#e8590c', emoji: '👱🏻‍♀️', pitch: 1.15, rate: 1.0 },
+      { name: 'Ana', color: '#4c6ef5', emoji: '👱🏻‍♀️', pitch: 1.15, rate: 1.0 },
       { name: 'Lola', color: '#ae3ec9', emoji: '👩🏻‍🦰', pitch: 1.3, rate: 1.08 },
       { name: 'Sam', color: '#2f9e44', emoji: '🧑🏼', pitch: 0.9, rate: 0.85 },
       { name: 'Pablo', color: '#1971c2', emoji: '🧔🏻', pitch: 0.8, rate: 1.05 }
@@ -148,7 +148,7 @@
     chars: [
       { name: 'Lola', color: '#ae3ec9', emoji: '👩🏻‍🦰', pitch: 1.3, rate: 1.08 },
       { name: 'Sam', color: '#2f9e44', emoji: '🧑🏼', pitch: 0.9, rate: 0.85 },
-      { name: 'Vendedora', color: '#f08c00', emoji: '👩🏾‍💼', pitch: 1.1, rate: 1.0 }
+      { name: 'Vendedora', color: '#1098ad', emoji: '👩🏾‍💼', pitch: 1.1, rate: 1.0 }
     ],
     lines: [
       { s: 'Lola', es: 'Sam, necesitas ropa nueva. Esa camisa está horrible.', en: 'Sam, you need new clothes. That shirt looks horrible.',
@@ -185,7 +185,7 @@
     desc: 'A classic fable (public domain) told like a Latin American bedtime storybook. Perfect to hear how stories mix the imperfect (background) and preterite (events).',
     chars: [
       { name: 'Narrador', color: '#495057', emoji: '📖', pitch: 1.0, rate: 0.95 },
-      { name: 'León', color: '#e67700', emoji: '🦁', pitch: 0.6, rate: 0.9 },
+      { name: 'León', color: '#845ef7', emoji: '🦁', pitch: 0.6, rate: 0.9 },
       { name: 'Ratón', color: '#868e96', emoji: '🐭', pitch: 1.7, rate: 1.15 }
     ],
     lines: [
@@ -220,7 +220,7 @@
     emoji: '🌮', level: 'Intermedio', focus: 'Mexican slang · ordering · ojalá + subjunctive',
     desc: 'Two friends order tacos in Mexico City and gossip about a friend\'s new job. Full of real Mexican expressions.',
     chars: [
-      { name: 'Taquero', color: '#e8590c', emoji: '👨🏽‍🍳', pitch: 0.8, rate: 1.1 },
+      { name: 'Taquero', color: '#c2255c', emoji: '👨🏽‍🍳', pitch: 0.8, rate: 1.1 },
       { name: 'Diego', color: '#1c7ed6', emoji: '🧑🏽', pitch: 0.95, rate: 1.05 },
       { name: 'Valeria', color: '#d6336c', emoji: '👩🏻', pitch: 1.25, rate: 1.05 }
     ],

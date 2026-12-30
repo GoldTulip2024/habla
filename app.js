@@ -364,7 +364,7 @@
     const render = () => {
       let h = '<h2 style="margin-top:4px">🧩 Practice this sentence</h2>';
       h += '<div class="card"><div class="es">' + tappable(ctx.text, ctx) + '</div>' + (ctx.en ? '<div class="en">' + esc(ctx.en) + '</div>' : '') + '</div>';
-      h += '<div class="box tip"><b>Your task:</b> ' + esc(p.prompt) + '<div class="es" style="margin-top:6px;font-size:18px">' + esc(p.original).replace(new RegExp('(^|[^A-Za-zÁÉÍÓÚÑáéíóúñ])(' + p.verbWord + ')(?![A-Za-zÁÉÍÓÚÑáéíóúñ])'), '$1<b style="background:#ffd43b;border-radius:5px;padding:0 3px">$2</b>') + '</div></div>';
+      h += '<div class="box tip"><b>Your task:</b> ' + esc(p.prompt) + '<div class="es" style="margin-top:6px;font-size:18px">' + esc(p.original).replace(new RegExp('(^|[^A-Za-zÁÉÍÓÚÑáéíóúñ])(' + p.verbWord + ')(?![A-Za-zÁÉÍÓÚÑáéíóúñ])'), '$1<b style="background:#d0bfff;border-radius:5px;padding:0 3px">$2</b>') + '</div></div>';
       h += '<div class="row" style="margin:8px 0"><button class="pill' + (mode === 'blocks' ? ' on' : '') + '" data-m="blocks">🧱 Word blocks</button><button class="pill' + (mode === 'type' ? ' on' : '') + '" data-m="type">⌨️ Type it</button></div>';
       if (mode === 'blocks') {
         h += '<div class="slots" id="slots">' + chosen.map((ti, k) => '<button class="tile in" data-out="' + k + '">' + esc(tiles[ti]) + '</button>').join('') + '</div>';
@@ -471,7 +471,7 @@
       '<div class="stats"><div><b>🔥 ' + streak() + '</b>day streak</div><div><b>🎤 ' + stats.spoken + '</b>lines spoken</div><div><b>🧩 ' + stats.practiced + '</b>practices</div></div></div>';
     h += '<div class="quick"><a href="#call"><span>📞</span>Video call</a><a href="#videos"><span>📺</span>YouTube</a><a href="#verbs"><span>🔤</span>Verb lookup</a></div>';
     if ('speechSynthesis' in window && TTS.voices.length === 0) h += '<div class="box warn" id="novoice">🔈 No Spanish voice found yet on this phone. The scenes will still show, but can\'t speak. <a href="#help">How to fix (1 minute)</a></div>';
-    if (!S.seenIntro) h += '<div class="card"><h3>👋 Start here</h3><div class="step"><b class="n">1</b><div>Open a scene below and press <b>▶</b>. The words light up as each character talks.</div></div><div class="step"><b class="n">2</b><div><b>Tap any word</b> to see its meaning. Verbs (underlined in orange) show the tense, why it\'s used, and a chart.</div></div><div class="step"><b class="n">3</b><div>In a scene, tap <b>🎭 Play as: María</b> – her voice goes quiet and YOU say her lines!</div></div><button class="btn small" id="intro-ok">Got it</button></div>';
+    if (!S.seenIntro) h += '<div class="card"><h3>👋 Start here</h3><div class="step"><b class="n">1</b><div>Open a scene below and press <b>▶</b>. The words light up as each character talks.</div></div><div class="step"><b class="n">2</b><div><b>Tap any word</b> to see its meaning. Verbs (underlined in pink) show the tense, why it\'s used, and a chart.</div></div><div class="step"><b class="n">3</b><div>In a scene, tap <b>🎭 Play as: María</b> – her voice goes quiet and YOU say her lines!</div></div><button class="btn small" id="intro-ok">Got it</button></div>';
     cats.forEach(([c, title]) => {
       h += '<h2>' + title + '</h2>';
       L.SCENES.filter(s => s.cat === c).forEach(s => {

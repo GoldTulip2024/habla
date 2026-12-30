@@ -22,7 +22,7 @@
   const TENSES = {
     presente:   { name: 'Present', es: 'presente', color: '#2f9e44',
       why: 'Present tense: something happening now, a habit, or a fact. It can also talk about the near future ("Mañana salgo" = I leave tomorrow).' },
-    preterito:  { name: 'Past (preterite)', es: 'pretérito', color: '#e8590c',
+    preterito:  { name: 'Past (preterite)', es: 'pretérito', color: '#4263eb',
       why: 'Preterite (simple past): a finished action at a specific moment. It started and it ended: "Ayer comí tacos" = Yesterday I ate tacos.' },
     imperfecto: { name: 'Past (imperfect)', es: 'imperfecto', color: '#d6336c',
       why: 'Imperfect (ongoing past): background, descriptions, habits ("used to"), or something that was in progress: "Cuando era niña, vivía en Puebla."' },
