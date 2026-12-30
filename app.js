@@ -105,7 +105,7 @@
       if (!SR) { resolve({ text: '', error: 'unsupported' }); return; }
       TTS.stop();
       const r = new SR(); activeRec = r;
-      r.lang = S.recLang || 'es-MX'; r.interimResults = true; r.maxAlternatives = 4; r.continuous = false;
+      r.lang = S.recLang || 'es-MX'; r.interimResults = true; r.maxAlternatives = 4; r.continuous = !!o.continuous;
       let finals = [], interim = '', error = null;
       r.onresult = e => {
         interim = ''; finals = [];
@@ -292,8 +292,8 @@
       if (act === 'say') TTS.speak(b.dataset.t, { rate: 0.85 * S.speed });
       if (act === 'save') {
         let sv = store.get('saved', []);
-        if (sv.some(s => s.w === lw)) { sv = sv.filter(s => s.w !== lw); b.textContent = '☆'; toast('Removed'); }
-        else { sv.unshift({ w: lw, text: ctx.text, en: ctx.en || '', i, mean: showVerb ? a.inf + ' – ' + (a.en || '') : (lex ? lex.en : '') }); b.textContent = '⭐'; toast('Saved to ⭐ Verbs › Saved words'); }
+        if (sv.some(s => s.w === lw)) { sv = sv.filter(s => s.w !== lw); window.__hablaHooks().removeCard('w:' + lw); b.textContent = '☆'; toast('Removed'); }
+        else { const card = { w: lw, text: ctx.text, en: ctx.en || '', i, mean: showVerb ? a.inf + ' – ' + (a.en || '') + ' (' + a.tense.name + (a.person ? ', ' + a.person : '') + ')' : (lex ? lex.en : '') }; sv.unshift(card); window.__hablaHooks().addCard('word', card, 'w:' + lw); b.textContent = '⭐'; toast('Saved – it will come back in 🔁 Review'); }
         store.set('saved', sv);
       }
       if (act === 'chart') {
@@ -428,13 +428,13 @@
      ========================================================= */
   const AI = {
     mod: null,
-    async ask({ system, user, messages, maxTokens }) {
+    async ask({ system, user, messages, maxTokens, schema, effort }) {
       if (!S.aiKey) throw new Error('No AI helper connected. Add your API key in ⚙️ Settings.');
       if (!navigator.onLine) throw new Error('You\'re offline – the AI helper needs internet.');
       if (!this.mod) {
         try { this.mod = await import('./ai.js'); } catch (e) { throw new Error('Could not load the AI helper (are you online?).'); }
       }
-      return this.mod.ask({ apiKey: S.aiKey, model: S.aiModel, system, messages: messages || [{ role: 'user', content: user }], maxTokens });
+      return this.mod.ask({ apiKey: S.aiKey, model: S.aiModel, system, messages: messages || [{ role: 'user', content: user }], maxTokens, schema, effort });
     }
   };
 
@@ -451,7 +451,7 @@
     const parts = (location.hash.slice(1) || 'home').split('/').map(decodeURIComponent);
     const name = parts[0];
     const fn = VIEWS[name] || VIEWS.home;
-    $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === ({ scene: 'home', video: 'videos', help: 'settings', test: 'tests' }[name] || name)));
+    $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === ({ scene: 'home', video: 'videos', help: 'settings', test: 'tests', aitest: 'tests', verbs: 'practice', review: 'practice', shadow: 'practice', sprint: 'practice', dictation: 'practice' }[name] || name)));
     view.innerHTML = '';
     fn.apply(null, parts.slice(1));
     window.scrollTo(0, 0);
@@ -469,7 +469,8 @@
     const cats = [['telenovelas', '🌹 Telenovela scenes'], ['sitcoms', '📺 Sitcom scenes'], ['life', '🏙️ Everyday life'], ['kids', '🧸 Storybooks']];
     let h = '<div class="hero"><h1>¡Hola! 👋</h1><div>Ready to practice your Spanish today?</div>' +
       '<div class="stats"><div><b>🔥 ' + streak() + '</b>day streak</div><div><b>🎤 ' + stats.spoken + '</b>lines spoken</div><div><b>🧩 ' + stats.practiced + '</b>practices</div></div></div>';
-    h += '<div class="quick"><a href="#call"><span>📞</span>Video call</a><a href="#videos"><span>📺</span>YouTube</a><a href="#tests"><span>📝</span>Level test</a></div>';
+    h += '<div class="quick"><a href="#call"><span>📞</span>Video call</a><a href="#practice"><span>🏋️</span>Practice</a><a href="#tests"><span>📝</span>Level test</a></div>';
+    h += window.HablaPractice ? window.HablaPractice.planCard() : '';
     if ('speechSynthesis' in window && TTS.voices.length === 0) h += '<div class="box warn" id="novoice">🔈 No Spanish voice found yet on this phone. The scenes will still show, but can\'t speak. <a href="#help">How to fix (1 minute)</a></div>';
     if (!S.seenIntro) h += '<div class="card"><h3>👋 Start here</h3><div class="step"><b class="n">1</b><div>Open a scene below and press <b>▶</b>. The words light up as each character talks.</div></div><div class="step"><b class="n">2</b><div><b>Tap any word</b> to see its meaning. Verbs (underlined in blue) show the tense, why it\'s used, and a chart.</div></div><div class="step"><b class="n">3</b><div>In a scene, tap <b>🎭 Play as: María</b> – her voice goes quiet and YOU say her lines!</div></div><button class="btn small" id="intro-ok">Got it</button></div>';
     cats.forEach(([c, title]) => {
@@ -571,7 +572,7 @@
         if (my !== st.token) return;
         await sleep(350);
       }
-      if (my === st.token) { setPlaying(false); st.idx = -1; toast(st.role ? '🎉 Scene complete! Great speaking practice.' : '🎉 Done! Now try 🎭 Play as a character.'); bump('spoken'); }
+      if (my === st.token) { setPlaying(false); st.idx = -1; window.__hablaHooks().markTask('listen'); { const sd = store.get('scenesDone', {}); sd[sc.id] = Date.now(); store.set('scenesDone', sd); } toast(st.role ? '🎉 Scene complete! Great speaking practice.' : '🎉 Done! Now try 🎭 Play as a character.'); bump('spoken'); }
     }
     function stop() { st.token++; TTS.stop(); setPlaying(false); if (st.turnResolve) { const t = $('#turn' + st.idx); t && (t.innerHTML = ''); st.turnResolve = null; } }
     onCleanup(stop);
@@ -1073,7 +1074,7 @@
     $('#typein').onkeydown = e => { if (e.key === 'Enter') $('#typesend').click(); };
 
     function endCall() {
-      st.ended = true; TTS.stop(); stopListening(); stopCam(); bump('calls');
+      st.ended = true; TTS.stop(); stopListening(); stopCam(); bump('calls'); if (st.said >= 3) window.__hablaHooks().markTask('call');
       const mins = Math.max(1, Math.round((Date.now() - st.t0) / 60000));
       const used = Object.keys(st.tensesUsed).map(t => G.TENSES[t].name + ' ×' + st.tensesUsed[t]).join(', ');
       go('call');
@@ -1087,7 +1088,7 @@
 
   /* ---------------- VERBS (lookup, cheat sheet, saved) ---------------- */
   VIEWS.verbs = function () {
-    let h = '<h1>🔤 Verbs</h1><p class="hint">Type any verb – the base form (tener) or a form you heard (tuvo, fuimos, dímelo).</p>';
+    let h = '<div class="topbar"><button class="back" onclick="location.hash=\'practice\'">‹</button><div class="t"><b>🔤 Verbs & saved words</b></div></div><h1 style="display:none">🔤 Verbs</h1><p class="hint">Type any verb – the base form (tener) or a form you heard (tuvo, fuimos, dímelo).</p>';
     h += '<div class="paste-bar"><input type="text" id="vin" placeholder="e.g. ir, hice, vengas" autocapitalize="off" autocomplete="off"><button class="btn" id="vgo">Go</button></div><div id="vout"></div>';
     const saved = store.get('saved', []);
     h += '<h2>⭐ Saved words (' + saved.length + ')</h2>';
@@ -1342,14 +1343,16 @@
     h += '<div class="card"><h3>🧭 Not sure where you are?</h3><p class="hint">Placement test: ~5–15 min, grammar & vocabulary only. It climbs level by level and stops when it gets too hard.</p><a class="btn block" href="#test/place">Start placement test</a></div>';
     h += '<h2>Full level tests</h2><p class="hint">Grammar · Vocabulary · Reading · Listening. <b>Pass</b> = 60% overall and at least 50% in every section (similar to official exams).</p>';
     LEVELS.forEach(l => {
-      const mine = hist.filter(r => r.level === l && r.mode !== 'place');
+      const mine = hist.filter(r => r.level === l && r.mode !== 'place' && r.mode !== 'ai');
       const last = mine[0], passed = mine.some(r => r.pass);
       h += '<div class="card"><div class="row"><div class="grow"><h3>' + l + (passed ? ' ✅' : '') + '</h3><p class="hint" style="margin:0">' + esc(LEVEL_INFO[l]) + '</p>' +
         (last ? '<p class="hint" style="margin:4px 0 0">Last: <b>' + Math.round(last.score * 100) + '%</b> ' + (last.pass ? '– PASS' : '– not yet') + ' · ' + new Date(last.at).toLocaleDateString() + '</p>' : '') + '</div></div>' +
         '<div class="row" style="margin-top:8px"><a class="btn small grow" href="#test/' + l + '/full">Full test (~20 min)</a><a class="btn alt small" href="#test/' + l + '/quick">Quick (~8 min)</a></div></div>';
     });
+    h += '<h2>🤖 Speaking & writing</h2><div class="card"><p class="hint" style="margin-top:0">A writing task + a speaking task, graded by the AI helper against CEFR criteria with corrections. Different random tasks each time. Pass = 60+ in both.</p>' +
+      (S.aiKey ? '<div class="row wrap">' + LEVELS.map(l => '<a class="btn small" href="#aitest/' + l + '">' + l + '</a>').join('') + '</div>' : '<div class="box warn">Needs the AI helper – connect it in <a href="#settings">⚙️ Settings</a>.</div>') + '</div>';
     if (hist.length) {
-      h += '<h2>📈 Your history</h2><div class="card">' + hist.slice(0, 30).map((r, i) => '<div class="saved-word" data-hist="' + i + '"><div class="grow"><b>' + (r.mode === 'place' ? 'Placement → ' + r.level : r.level + ' ' + (r.mode === 'quick' ? 'quick' : 'full')) + '</b> <span class="hint">' + new Date(r.at).toLocaleDateString() + '</span></div><b style="color:' + (r.pass ? 'var(--ok)' : 'var(--bad)') + '">' + (r.mode === 'place' ? r.level : (r.pass ? 'PASS ' : 'FAIL ') + Math.round(r.score * 100) + '%') + '</b></div>').join('') + '</div>';
+      h += '<h2>📈 Your history</h2><div class="card">' + hist.slice(0, 30).map((r, i) => '<div class="saved-word" data-hist="' + i + '"><div class="grow"><b>' + (r.mode === 'place' ? 'Placement → ' + r.level : r.level + ' ' + (r.mode === 'quick' ? 'quick' : r.mode === 'ai' ? 'speaking & writing' : 'full')) + '</b> <span class="hint">' + new Date(r.at).toLocaleDateString() + '</span></div><b style="color:' + (r.pass ? 'var(--ok)' : 'var(--bad)') + '">' + (r.mode === 'place' ? r.level : (r.pass ? 'PASS ' : 'FAIL ') + Math.round(r.score * 100) + '%') + '</b></div>').join('') + '</div>';
     }
     h += '<p class="hint" style="margin-top:16px">These are practice tests modeled on CEFR descriptors – a good real-world estimate, but not an official certificate. For an official result, the DELE or SIELE exams are the recognized ones.</p>';
     view.innerHTML = h;
@@ -1450,6 +1453,7 @@
       hist.unshift({ at: Date.now(), level: lvl, mode: mode === 'quick' ? 'quick' : 'full', score, pass, sections: bySec });
       store.set('testHistory', hist.slice(0, 200));
       bump('practiced');
+      wrong.filter(w => ['grammar', 'vocab'].includes(w.pg.sec)).forEach(w => { const s = w.pg.src; window.__hablaHooks().addCard('test', { q: s.q, opts: s.opts, a: s.a, why: s.why || '', lvl: s.lvl }, 't:' + keyOf(s)); });
       let h = '<div class="topbar"><button class="back" data-x="home">‹</button><div class="t"><b>' + lvl + ' result</b><small>' + mins + ' min</small></div></div>';
       h += '<div class="hero" style="text-align:center;background:' + (pass ? 'linear-gradient(135deg,#2b8a3e,#1098ad)' : 'linear-gradient(135deg,#495057,#364fc7)') + '"><div style="font-size:46px;font-weight:900">' + (pass ? 'PASS ✅' : 'NOT YET') + '</div><div style="font-size:22px">' + Math.round(score * 100) + '% · ' + right + ' / ' + total + ' correct</div>' +
         '<div style="font-size:14px;opacity:.9;margin-top:4px">Pass = 60% overall + at least 50% in every section</div></div>';
@@ -1496,7 +1500,11 @@
     history.replaceState(null, '', location.pathname + (id ? '#video/id/' + id : '#videos'));
     if (id) addMyVideo(id, q.get('title') || 'Shared video');
   }
-  handleShare();
-  route();
+  // Shared tools for practice.js (review, shadowing, sprints, dictation, daily plan, AI tests)
+  window.HablaApp = { VIEWS, TTS, listen, stopListening, micError, openSheet, closeSheet, tappable, lightWords, toast, store, esc, go, route, onCleanup, bump, sayCheck, AI, S, saveS, shuffle, sleep, $, $$, view, LEVELS, LEVEL_INFO, Rec };
+  const H = () => window.HablaPractice || { addCard() {}, removeCard() {}, markTask() {} };
+  window.__hablaHooks = H;
+  function init() { handleShare(); route(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
 })();
