@@ -20,21 +20,21 @@
   const CHART_ROWS = [0, 1, 2, 3, 5]; // Latin American chart (no vosotros)
 
   const TENSES = {
-    presente:   { name: 'Present', es: 'presente', color: '#2f9e44',
+    presente:   { name: 'Present', es: 'presente', color: '#2b8a3e',
       why: 'Present tense: something happening now, a habit, or a fact. It can also talk about the near future ("Mañana salgo" = I leave tomorrow).' },
     preterito:  { name: 'Past (preterite)', es: 'pretérito', color: '#4263eb',
       why: 'Preterite (simple past): a finished action at a specific moment. It started and it ended: "Ayer comí tacos" = Yesterday I ate tacos.' },
-    imperfecto: { name: 'Past (imperfect)', es: 'imperfecto', color: '#d6336c',
+    imperfecto: { name: 'Past (imperfect)', es: 'imperfecto', color: '#0c8599',
       why: 'Imperfect (ongoing past): background, descriptions, habits ("used to"), or something that was in progress: "Cuando era niña, vivía en Puebla."' },
-    futuro:     { name: 'Future', es: 'futuro', color: '#1c7ed6',
+    futuro:     { name: 'Future', es: 'futuro', color: '#1971c2',
       why: 'Future: "will do". In conversation it is also used to guess or wonder: "¿Dónde estará?" = I wonder where he is.' },
     condicional:{ name: 'Conditional', es: 'condicional', color: '#7048e8',
       why: 'Conditional: "would do". Used for polite requests ("¿Podría...?"), wishes, and "if" situations that are not real.' },
-    subjPres:   { name: 'Present subjunctive', es: 'subjuntivo presente', color: '#ae3ec9',
+    subjPres:   { name: 'Present subjunctive', es: 'subjuntivo presente', color: '#5f3dc4',
       why: 'Subjunctive: the "wish / feeling / doubt" mood. It appears after words like "que", "ojalá", "para que" when someone wants, hopes, fears or doubts something: "Quiero que vengas" = I want you to come.' },
-    subjImp:    { name: 'Past subjunctive', es: 'subjuntivo imperfecto', color: '#9c36b5',
+    subjImp:    { name: 'Past subjunctive', es: 'subjuntivo imperfecto', color: '#4c3a9e',
       why: 'Past subjunctive: the wish/doubt mood in the past, or imaginary "if" situations: "Si tuviera dinero, viajaría" = If I had money, I would travel.' },
-    imperativo: { name: 'Command', es: 'imperativo', color: '#c92a2a',
+    imperativo: { name: 'Command', es: 'imperativo', color: '#364fc7',
       why: 'Command (imperative): telling someone to do something: "¡Ven aquí!" = Come here!' },
     gerundio:   { name: '-ing form', es: 'gerundio', color: '#0c8599',
       why: 'Gerund (-ando / -iendo = "-ing"). Usually with "estar" for something happening right now: "Estoy comiendo" = I am eating.' },
@@ -80,7 +80,7 @@
     atrever:'(atreverse) to dare', burlar:'(burlarse) to make fun of', portar:'(portarse) to behave', equivocar:'(equivocarse) to be wrong', acercar:'to bring closer (acercarse = to approach)', alejar:'to move away',
     correr3:'', despedir:'to fire / (despedirse) to say goodbye', tocar2:'', probarse:'', quedarse:'', apagar:'to turn off', prender:'to turn on (LatAm)', encender:'to turn on / light', picar:'to sting / to be spicy',
     aguantar:'to put up with / to hold on', cargar:'to carry / to charge', colgar:'to hang up', llenarse:'', convertir:'to convert (convertirse en = to become)', salvar:'to save (a life)', crear:'to create', dirigir:'to direct',
-    proteger:'to protect', advertir:'to warn', aconsejar:'to advise', dedicar:'to dedicate (¿A qué te dedicas? = What do you do for a living?)', conversar:'to talk, converse', mejorar:'to improve', notar:'to notice (se nota = it shows)', aprovechar:'to take advantage / make the most of', charlar:'to chat', chatear:'to chat online', bienvenir:'', bastar:'to be enough (¡basta! = enough!)', atrapar:'to catch / trap', morder:'to bite', enterar:'(enterarse) to find out', fijar:'to fix / (fijarse) to notice', bromear:'to joke', preocuparse2:'', gritar2:'', pasar2:'', ofrecerse:'', exigir:'to demand', corregir:'to correct', practicar:'to practice', pronunciar:'to pronounce', contar2:''
+    proteger:'to protect', advertir:'to warn', pegar:'to glue / to stick / to hit', alegrar:'to make happy (me alegra que… = I\'m glad that…)', exagerar:'to exaggerate', bendecir:'to bless', voltear:'to turn (around) (LatAm)', doblar:'to turn (a corner) / to fold', negociar:'to negotiate', abordar:'to board', detener:'to stop / to detain (detenerse = to stop)', aconsejar:'to advise', dedicar:'to dedicate (¿A qué te dedicas? = What do you do for a living?)', conversar:'to talk, converse', mejorar:'to improve', notar:'to notice (se nota = it shows)', aprovechar:'to take advantage / make the most of', charlar:'to chat', chatear:'to chat online', bienvenir:'', bastar:'to be enough (¡basta! = enough!)', atrapar:'to catch / trap', morder:'to bite', enterar:'(enterarse) to find out', fijar:'to fix / (fijarse) to notice', bromear:'to joke', preocuparse2:'', gritar2:'', pasar2:'', ofrecerse:'', exigir:'to demand', corregir:'to correct', practicar:'to practice', pronunciar:'to pronounce', contar2:''
   };
   Object.keys(VERB_EN).forEach(k => { if (!VERB_EN[k]) delete VERB_EN[k]; });
 
@@ -115,6 +115,8 @@
     mantener: { yo: 'mantengo', sc: 'ie', pret: 'mantuv', fut: 'mantendr', impt: 'mantén' },
     obtener: { yo: 'obtengo', sc: 'ie', pret: 'obtuv', fut: 'obtendr', impt: 'obtén' },
     venir: { yo: 'vengo', sc: 'ie', pret: 'vin', fut: 'vendr', impt: 'ven' },
+    bendecir: { yo: 'bendigo', sc: 'i', pret: 'bendij', impt: 'bendice', part: 'bendecido' },
+    detener: { yo: 'detengo', sc: 'ie', pret: 'detuv', fut: 'detendr', impt: 'detén' },
     salir: { yo: 'salgo', fut: 'saldr', impt: 'sal' },
     traer: { yo: 'traigo', pret: 'traj' },
     caer: { yo: 'caigo' },
@@ -413,7 +415,9 @@
     // score each interpretation
     const subjPrev = lw.slice(Math.max(0, wi - 3), wi).map(w => SUBJ[w]).filter(v => v !== undefined && v >= 0);
     const hasSubj = subjPrev.length ? subjPrev[subjPrev.length - 1] : (SUBJ[next] !== undefined ? SUBJ[next] : null);
-    const startOfSentence = wi === 0 || /[¡!.?¿]\s*$/.test(tokensBefore(sentence, wi));
+    const before_ = tokensBefore(sentence, wi);
+    const inQuestion = /¿[^?]*$/.test(before_);
+    const startOfSentence = wi === 0 || /[¡!.?]\s*$/.test(before_);
     matches.forEach(m => {
       let s = 0;
       const order = ['presente','preterito','imperfecto','futuro','imperativo','subjPres','condicional','subjImp','infinitivo','gerundio','participio'];
@@ -429,12 +433,13 @@
       if (m.tense === 'subjImp' && lw.slice(0, wi).includes('si')) s += 1.5;
       if (m.tense === 'imperativo' && startOfSentence && hasSubj === null) s += 2.5;
       if (m.tense === 'imperativo' && !startOfSentence) s -= 1;
+      if (m.tense === 'imperativo' && inQuestion) s -= 3; // questions aren't commands
       if (m.cmd) s += 2;
       if (m.tense === 'participio' && ['he','has','ha','hemos','han','había','habías','habían','habíamos','haya','hubiera'].includes(prev)) s += 3;
       if (m.tense === 'infinitivo') s += 0.5;
       if (m.special === 'hay') s += 5;
       s += ({ sentir: 0.3, creer: 0.3, saber: 0.2, ver: 0.1, contar: 0.1, comer: 0.05 })[m.inf] || 0;
-      if (word === 'fui' || word === 'fue' || word === 'fueron' || word === 'fuimos' || word === 'fuiste') {
+      if (/^fu(i|e|iste|imos|eron|era|eras|éramos|eran|ese|eses|esen)$/.test(word)) {
         const goes = ['a', 'al', 'de', 'con', 'para'].includes(next);
         if (m.inf === 'ir') s += goes ? 0.6 : -0.2;
         if (m.inf === 'ser') s += goes ? -0.2 : 0.4;

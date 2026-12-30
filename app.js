@@ -246,9 +246,9 @@
       h += '<div class="row wrap"><span class="tense" style="background:' + t.color + '">' + esc(t.name) + (a.best.neg ? ' (negative)' : '') + '</span>' +
         (a.person ? '<span class="chip">👤 ' + esc(a.person) + '</span>' : '') + '</div>';
       if (note) h += '<div class="why"><b>🎬 Why here?</b><br>' + esc(note) + '</div>';
-      if (a.cmdWhy) h += '<div class="why" style="border-color:#c92a2a">' + esc(a.cmdWhy) + '</div>';
+      if (a.cmdWhy) h += '<div class="why" style="border-color:#364fc7">' + esc(a.cmdWhy) + '</div>';
       if (a.construction) h += '<div class="why" style="border-color:#1c7ed6"><b>🧩 ' + esc(a.construction.name) + '</b><br>' + esc(a.construction.why) + '</div>';
-      if (a.trigger) h += '<div class="why" style="border-color:#ae3ec9"><b>Why subjunctive?</b> ' + esc(a.trigger) + '</div>';
+      if (a.trigger) h += '<div class="why" style="border-color:#5f3dc4"><b>Why subjunctive?</b> ' + esc(a.trigger) + '</div>';
       if (a.context && !note) h += '<div class="why" style="border-color:#2f9e44">' + esc(a.context) + '</div>';
       h += '<div class="box info"><b>' + esc(t.name) + ':</b> ' + esc(t.why) + '</div>';
       if (a.ambiguous.length) h += '<div class="box tip">👀 Heads-up: “' + esc(word) + '” can also be ' + a.ambiguous.slice(0, 2).map(m => G.TENSES[m.tense].name.toLowerCase() + (m.p >= 0 ? ' (' + G.PERSONS[m.p].es + ')' : '')).join(' or ') + '. The context decides.</div>';
@@ -451,7 +451,7 @@
     const parts = (location.hash.slice(1) || 'home').split('/').map(decodeURIComponent);
     const name = parts[0];
     const fn = VIEWS[name] || VIEWS.home;
-    $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === ({ scene: 'home', video: 'videos', help: 'settings' }[name] || name)));
+    $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === ({ scene: 'home', video: 'videos', help: 'settings', test: 'tests' }[name] || name)));
     view.innerHTML = '';
     fn.apply(null, parts.slice(1));
     window.scrollTo(0, 0);
@@ -466,13 +466,14 @@
 
   /* ---------------- HOME ---------------- */
   VIEWS.home = function () {
-    const cats = [['telenovelas', '🌹 Telenovela scenes'], ['sitcoms', '📺 Sitcom scenes'], ['kids', '🧸 Storybooks']];
+    const cats = [['telenovelas', '🌹 Telenovela scenes'], ['sitcoms', '📺 Sitcom scenes'], ['life', '🏙️ Everyday life'], ['kids', '🧸 Storybooks']];
     let h = '<div class="hero"><h1>¡Hola! 👋</h1><div>Ready to practice your Spanish today?</div>' +
       '<div class="stats"><div><b>🔥 ' + streak() + '</b>day streak</div><div><b>🎤 ' + stats.spoken + '</b>lines spoken</div><div><b>🧩 ' + stats.practiced + '</b>practices</div></div></div>';
-    h += '<div class="quick"><a href="#call"><span>📞</span>Video call</a><a href="#videos"><span>📺</span>YouTube</a><a href="#verbs"><span>🔤</span>Verb lookup</a></div>';
+    h += '<div class="quick"><a href="#call"><span>📞</span>Video call</a><a href="#videos"><span>📺</span>YouTube</a><a href="#tests"><span>📝</span>Level test</a></div>';
     if ('speechSynthesis' in window && TTS.voices.length === 0) h += '<div class="box warn" id="novoice">🔈 No Spanish voice found yet on this phone. The scenes will still show, but can\'t speak. <a href="#help">How to fix (1 minute)</a></div>';
-    if (!S.seenIntro) h += '<div class="card"><h3>👋 Start here</h3><div class="step"><b class="n">1</b><div>Open a scene below and press <b>▶</b>. The words light up as each character talks.</div></div><div class="step"><b class="n">2</b><div><b>Tap any word</b> to see its meaning. Verbs (underlined in pink) show the tense, why it\'s used, and a chart.</div></div><div class="step"><b class="n">3</b><div>In a scene, tap <b>🎭 Play as: María</b> – her voice goes quiet and YOU say her lines!</div></div><button class="btn small" id="intro-ok">Got it</button></div>';
+    if (!S.seenIntro) h += '<div class="card"><h3>👋 Start here</h3><div class="step"><b class="n">1</b><div>Open a scene below and press <b>▶</b>. The words light up as each character talks.</div></div><div class="step"><b class="n">2</b><div><b>Tap any word</b> to see its meaning. Verbs (underlined in blue) show the tense, why it\'s used, and a chart.</div></div><div class="step"><b class="n">3</b><div>In a scene, tap <b>🎭 Play as: María</b> – her voice goes quiet and YOU say her lines!</div></div><button class="btn small" id="intro-ok">Got it</button></div>';
     cats.forEach(([c, title]) => {
+      if (!L.SCENES.some(s => s.cat === c)) return;
       h += '<h2>' + title + '</h2>';
       L.SCENES.filter(s => s.cat === c).forEach(s => {
         h += '<a class="card scene-card" href="#scene/' + s.id + '"><div class="em">' + s.emoji + '</div><div class="grow"><h3>' + esc(s.title) + '</h3><p>' + esc(s.show) + ' · ' + esc(s.level) + '</p><p>🎯 ' + esc(s.focus) + '</p></div><div>›</div></a>';
@@ -949,6 +950,9 @@
       if (want === 'presente') return found.some(f => ['presente', 'imperativo'].includes(f.tense) || f.construction);
       if (want === 'futuro') return found.some(f => ['futuro', 'condicional'].includes(f.tense) || (f.construction && /ir a/.test(f.construction.name)));
       if (want === 'subjPres') return found.some(f => f.all.includes('subjPres') && f.tense !== 'presente');
+      if (want === 'pasado') return found.some(f => ['preterito', 'imperfecto'].includes(f.tense));
+      if (want === 'condicional') return found.some(f => ['condicional', 'subjImp'].includes(f.tense));
+      if (want === 'perfecto') return found.some(f => f.construction && /perfect/i.test(f.construction.name));
       return found.some(f => f.tense === want || f.all.includes(want));
     }
     function echo(text) {
@@ -984,8 +988,8 @@
       const found = G.tensesIn(text);
       found.forEach(f => { st.tensesUsed[f.tense] = (st.tensesUsed[f.tense] || 0) + 1; });
       const ok = matches(found, topic.tense);
-      const f = found.find(f => f.tense === topic.tense || (topic.tense === 'futuro' && (f.tense === 'condicional' || f.construction))) || found[0];
-      if (ok && f) feedback('✅ Nice! <b>“' + esc(f.word) + '”</b> = ' + esc(f.inf) + ', ' + esc(G.TENSES[f.tense].name.toLowerCase()) + (f.construction ? ' (' + esc(f.construction.name) + ')' : '') + '.', true);
+      const f = found.find(x => matches([x], topic.tense)) || found[0];
+      if (ok && f) feedback('✅ Nice! <b>“' + esc(f.word) + '”</b> – ' + esc(f.construction ? f.construction.name : f.inf + ', ' + G.TENSES[f.tense].name.toLowerCase()) + '.', true);
       else feedback('💡 ' + esc(topic.tip || 'Try answering with a full sentence.') + '<br>Example: <i>' + esc(q().ex[0]) + '</i>', false);
       const e = echo(text);
       st.qi++;
@@ -1179,6 +1183,306 @@
       '<p><b>Option C:</b> paste any Spanish lines (no times) and use <b>tap-to-time</b> while the video plays.</p><p>💡 Add names like <b>María:</b> at the start of lines to unlock 🎭 Roleplay on videos.</p></div>' +
       '<div class="card"><h3>🤖 Getting an AI helper key (optional)</h3><div class="step"><b class="n">1</b><div>Go to <b>console.anthropic.com</b> and create an account.</div></div><div class="step"><b class="n">2</b><div>Add a small amount of credit (for example $5) under Billing.</div></div><div class="step"><b class="n">3</b><div>Open <b>API Keys</b> → <b>Create key</b> → copy it.</div></div><div class="step"><b class="n">4</b><div>In Habla: ⚙️ Settings → paste the key → Save → Test connection.</div></div><p class="hint">Keep your key private – anyone with it can spend your credit. You can delete it on the Anthropic website anytime.</p></div>' +
       '<div class="card"><h3>📲 Daily routine idea (15 min)</h3><p>1️⃣ One scene at 0.75x, tapping new words · 2️⃣ Same scene in 🎭 roleplay · 3️⃣ Two 🧩 practices · 4️⃣ A 5-minute 📞 call.</p></div>';
+  };
+
+  /* =========================================================
+     CEFR-ALIGNED LEVEL TESTS
+     - Questions are drawn at random, preferring ones you haven't seen recently
+     - Extra grammar & listening questions are GENERATED fresh every time
+     - Pass = 60% overall AND at least 50% in every section
+     ========================================================= */
+  const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+  const LEVEL_INFO = {
+    A1: 'Beginner – simple everyday phrases, introducing yourself.',
+    A2: 'Elementary – routine tasks, simple past, describing your background.',
+    B1: 'Intermediate – travel, experiences, opinions, connected speech.',
+    B2: 'Upper intermediate – fluent conversation with natives, abstract topics.',
+    C1: 'Advanced – flexible, precise language, implicit meaning.'
+  };
+  const PASS_OVERALL = 0.6, PASS_SECTION = 0.5;
+  const rnd = a => a[Math.floor(Math.random() * a.length)];
+  const keyOf = q => (q.lvl || '') + '|' + (q.title || q.q || '').slice(0, 80);
+
+  /* ---------- fresh (generated) grammar questions ---------- */
+  const SUBJ_POOL = [['yo', 0], ['tú', 1], ['ella', 2], ['mi hermano', 2], ['usted', 2], ['nosotros', 3], ['mis padres', 5], ['ustedes', 5], ['ellos', 5]];
+  const VERB_POOL = {
+    A1: [['hablar', 'español con mis amigos'], ['vivir', 'en Lima'], ['comer', 'arroz con frijoles'], ['trabajar', 'en un hospital'], ['estudiar', 'inglés'], ['tener', 'dos perros'], ['ir', 'al parque'], ['hacer', 'la tarea'], ['beber', 'mucha agua'], ['leer', 'el periódico'], ['escribir', 'mensajes'], ['querer', 'un café']],
+    A2: [['comer', 'tacos'], ['ir', 'al mercado'], ['hacer', 'ejercicio'], ['tener', 'un examen'], ['ver', 'una película'], ['llegar', 'tarde'], ['comprar', 'pan'], ['dormir', 'muy poco'], ['decir', 'la verdad'], ['poder', 'terminar'], ['estar', 'en casa'], ['jugar', 'fútbol'], ['pedir', 'una pizza'], ['traer', 'el postre']],
+    B1: [['viajar', 'a Colombia'], ['venir', 'a la fiesta'], ['salir', 'temprano'], ['poner', 'la mesa'], ['saber', 'la respuesta'], ['decir', 'la verdad'], ['hacer', 'la cena'], ['tener', 'más paciencia'], ['conocer', 'a mis abuelos'], ['volver', 'pronto'], ['estudiar', 'para el examen'], ['empezar', 'el proyecto']],
+    B2: [['tener', 'más tiempo'], ['poder', 'ayudarte'], ['saber', 'cocinar'], ['ser', 'más paciente'], ['estar', 'aquí'], ['ir', 'a la reunión'], ['hacer', 'ese viaje'], ['decir', 'algo'], ['venir', 'con nosotros'], ['querer', 'cambiar de trabajo']],
+    C1: [['saber', 'la verdad'], ['ver', 'el mensaje'], ['tener', 'dinero'], ['ir', 'a la entrevista'], ['decir', 'algo'], ['hacer', 'la reserva'], ['poder', 'venir'], ['estudiar', 'más']]
+  };
+  function uniqOpts(correct, others) {
+    const out = [correct];
+    others.forEach(o => { if (o && !out.some(x => G.norm(x) === G.norm(o)) && out.length < 4) out.push(o); });
+    return out.length >= 3 ? out : null;
+  }
+  function capFirst(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  const GENERATORS = {
+    A1: [() => { // present tense agreement
+      const [sj, p] = rnd(SUBJ_POOL), [inf, rest] = rnd(VERB_POOL.A1), c = G.conjugate(inf);
+      const o = uniqOpts(c.presente[p], [0, 1, 2, 3, 5].filter(x => x !== p).map(x => c.presente[x]).sort(() => Math.random() - .5).concat([inf]));
+      return o && { q: capFirst(sj) + ' ___ (' + inf + ') ' + rest + '.', opts: o, a: 0, why: 'Present tense of ' + inf + ' for “' + sj + '”: ' + c.presente[p] + '.' };
+    }],
+    A2: [() => { // preterite with a time marker
+      const [sj, p] = rnd(SUBJ_POOL), [inf, rest] = rnd(VERB_POOL.A2), c = G.conjugate(inf), when = rnd(['Ayer', 'Anoche', 'El sábado pasado', 'Hace dos días', 'La semana pasada']);
+      const o = uniqOpts(c.preterito[p], [c.presente[p], c.imperfecto[p], c.futuro[p], c.preterito[p === 0 ? 2 : 0]]);
+      return o && { q: when + ' ' + sj + ' ___ (' + inf + ') ' + rest + '.', opts: o, a: 0, why: '“' + when + '” marks a finished moment → preterite: ' + c.preterito[p] + '.' };
+    }, () => { // imperfect habit
+      const [sj, p] = rnd(SUBJ_POOL.filter(x => x[1] !== 1)), [inf, rest] = rnd(VERB_POOL.A2.filter(v => v[0] !== 'poder' && v[0] !== 'estar')), c = G.conjugate(inf), when = rnd(['De niño', 'Cuando era pequeña', 'Antes', 'Todos los veranos']);
+      const o = uniqOpts(c.imperfecto[p], [c.preterito[p], c.presente[p], c.subjPres[p]]);
+      return o && { q: when + ', ' + sj + ' siempre ___ (' + inf + ') ' + rest + '.', opts: o, a: 0, why: 'A repeated habit in the past (“siempre”) → imperfect: ' + c.imperfecto[p] + '.' };
+    }],
+    B1: [() => { // subjunctive after querer que / para que / cuando
+      const [sj, p] = rnd(SUBJ_POOL.filter(x => x[1] !== 0)), [inf, rest] = rnd(VERB_POOL.B1), c = G.conjugate(inf);
+      const frame = rnd([['Mi mamá quiere que', 'After “querer que” with a different subject → present subjunctive'], ['Espero que', 'After “espero que” (hope) → present subjunctive'], ['Te llamo para que', '“Para que” (so that) always takes the subjunctive'], ['Avísame cuando', '“Cuando” about a future moment → subjunctive']]);
+      const o = uniqOpts(c.subjPres[p], [c.presente[p], inf, c.subjImp[p], c.futuro[p]]);
+      return o && { q: frame[0] + ' ' + sj + ' ___ (' + inf + ') ' + rest + '.', opts: o, a: 0, why: frame[1] + ': ' + c.subjPres[p] + '.' };
+    }, () => { // future with a future time marker
+      const [sj, p] = rnd(SUBJ_POOL), [inf, rest] = rnd(VERB_POOL.B1), c = G.conjugate(inf), when = rnd(['El próximo año', 'Dentro de un mes', 'En el futuro']);
+      const o = uniqOpts(c.futuro[p], [c.condicional[p], c.preterito[p], c.subjImp[p]]);
+      return o && { q: when + ' ' + sj + ' ___ (' + inf + ') ' + rest + '.', opts: o, a: 0, why: 'A future plan → simple future: ' + c.futuro[p] + ' (“va a…” also works in conversation).' };
+    }],
+    B2: [() => { // si + imperfect subjunctive + conditional
+      const [sj, p] = rnd(SUBJ_POOL), [inf, rest] = rnd(VERB_POOL.B2), c = G.conjugate(inf);
+      const o = uniqOpts(c.subjImp[p], [c.condicional[p], c.subjPres[p], c.imperfecto[p]]);
+      return o && { q: 'Si ' + sj + ' ___ (' + inf + ') ' + rest + ', todo sería más fácil.', opts: o, a: 0, why: 'Imaginary situation: Si + past subjunctive, then conditional → ' + c.subjImp[p] + '.' };
+    }, () => { // doubt → subjunctive
+      const [sj, p] = rnd(SUBJ_POOL.filter(x => x[1] !== 0)), [inf, rest] = rnd(VERB_POOL.B2), c = G.conjugate(inf);
+      const neg = Math.random() < .5;
+      const frame = neg ? 'No creo que' : 'Dudo que';
+      const o = uniqOpts(c.subjPres[p], [c.presente[p], c.futuro[p], c.condicional[p]]);
+      return o && { q: frame + ' ' + sj + ' ___ (' + inf + ') ' + rest + ' mañana.', opts: o, a: 0, why: 'Doubt or disbelief (“' + frame + '”) → subjunctive: ' + c.subjPres[p] + '.' };
+    }],
+    C1: [() => { // si + pluperfect subjunctive
+      const [sj, p] = rnd(SUBJ_POOL), [inf, rest] = rnd(VERB_POOL.C1), c = G.conjugate(inf), h = G.conjugate('haber');
+      const o = uniqOpts(h.subjImp[p] + ' ' + c.participio, [h.condicional[p] + ' ' + c.participio, h.imperfecto[p] + ' ' + c.participio, h.subjPres[p] + ' ' + c.participio]);
+      return o && { q: 'Si ' + sj + ' ___ (' + inf + ') ' + rest + ' a tiempo, las cosas habrían salido mejor.', opts: o, a: 0, why: 'Regret about the past: Si + pluperfect subjunctive (hubiera + participle), then “habría…” → ' + h.subjImp[p] + ' ' + c.participio + '.' };
+    }, () => { // regret with ojalá + pluperfect subjunctive
+      const [sj, p] = rnd(SUBJ_POOL.filter(x => x[1] !== 0)), [inf, rest] = rnd(VERB_POOL.C1), c = G.conjugate(inf), h = G.conjugate('haber');
+      const o = uniqOpts(h.subjImp[p] + ' ' + c.participio, [h.presente[p] + ' ' + c.participio, h.imperfecto[p] + ' ' + c.participio, h.condicional[p] + ' ' + c.participio]);
+      return o && { q: 'Ya es tarde, pero ojalá ' + sj + ' ___ (' + inf + ') ' + rest + ' la semana pasada.', opts: o, a: 0, why: 'A wish about the PAST that can\'t change (“la semana pasada”) → ojalá + pluperfect subjunctive: ' + h.subjImp[p] + ' ' + c.participio + '.' };
+    }]
+  };
+  function genGrammar(lvl, n) {
+    const out = [], seen = new Set();
+    for (let tries = 0; out.length < n && tries < n * 20; tries++) {
+      const q = rnd(GENERATORS[lvl])();
+      if (q && !seen.has(q.q)) { seen.add(q.q); out.push(Object.assign({ lvl, gen: true }, q)); }
+    }
+    return out;
+  }
+  /* ---------- fresh listening questions (numbers, prices, times) ---------- */
+  function genListening(lvl) {
+    const kind = rnd(['price', 'time', 'phone']);
+    if (kind === 'price') {
+      const n = lvl === 'A1' ? 20 + Math.floor(Math.random() * 80) : 120 + Math.floor(Math.random() * 880);
+      const opts = uniqOpts(n + ' pesos', [(n + 10) + ' pesos', (n > 60 ? n - 12 : n + 21) + ' pesos', (n + 100) + ' pesos']);
+      return { lvl, gen: true, title: 'Un precio', lines: [{ v: 'f', t: 'Buenas tardes. El total de su compra es ' + n + ' pesos. ¿Va a pagar en efectivo o con tarjeta?' }], qs: [{ q: '¿Cuánto tiene que pagar el cliente?', opts, a: 0 }] };
+    }
+    if (kind === 'time') {
+      const h = 1 + Math.floor(Math.random() * 11), m = rnd([0, 15, 20, 30, 45, 50]);
+      const say = (hh, mm) => (hh === 1 ? 'la una' : 'las ' + hh) + (mm === 0 ? ' en punto' : mm === 15 ? ' y cuarto' : mm === 30 ? ' y media' : ' y ' + mm);
+      const fmt = (hh, mm) => hh + ':' + String(mm).padStart(2, '0');
+      const opts = uniqOpts(fmt(h, m), [fmt(h === 12 ? 1 : h + 1, m), fmt(h, m === 30 ? 15 : 30), fmt(h === 1 ? 12 : h - 1, m === 45 ? 15 : 45)]);
+      return { lvl, gen: true, title: 'Un horario', lines: [{ v: 'm', t: 'Atención, por favor. El autobús a Cuernavaca sale a ' + say(h, m) + ' desde la puerta número cuatro.' }], qs: [{ q: '¿A qué hora sale el autobús?', opts, a: 0 }] };
+    }
+    const d = () => Math.floor(Math.random() * 10);
+    const num = [d(), d(), d(), d(), d(), d(), d(), d()];
+    const words = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'];
+    const asText = a => a.slice(0, 4).join('') + ' ' + a.slice(4).join('');
+    const alt = (i, v) => { const c = num.slice(); c[i] = (c[i] + v) % 10; return asText(c); };
+    return { lvl, gen: true, title: 'Un número de teléfono', lines: [{ v: 'f', t: 'Hola, soy Daniela. Llámame a mi celular, por favor. Es el ' + num.map(x => words[x]).join(', ') + '.' }], qs: [{ q: '¿Cuál es el número de Daniela?', opts: uniqOpts(asText(num), [alt(2, 3), alt(5, 1), alt(7, 4)]), a: 0 }] };
+  }
+
+  /* ---------- pick questions, preferring ones not seen recently ---------- */
+  function pickFresh(pool, n) {
+    const seen = store.get('testSeen', {});
+    return pool.map(q => ({ q, t: seen[keyOf(q)] || 0, r: Math.random() }))
+      .sort((a, b) => a.t - b.t || a.r - b.r).slice(0, n).map(x => x.q);
+  }
+  function markSeen(items) {
+    const seen = store.get('testSeen', {}); const now = Date.now();
+    items.forEach(q => { if (!q.gen) seen[keyOf(q)] = now; });
+    store.set('testSeen', seen);
+  }
+  function prepQ(q) { // shuffle options, remember which is right
+    const order = shuffle(q.opts.map((o, i) => i));
+    return Object.assign({}, q, { opts: order.map(i => q.opts[i]), a: order.indexOf(q.a) });
+  }
+  const SECTIONS = { grammar: '✍️ Grammar', vocab: '📚 Vocabulary', reading: '📖 Reading', listening: '🎧 Listening' };
+
+  function buildTest(lvl, quick) {
+    const B = window.TestBank || {};
+    const bank = k => (B[k] || []).filter(x => x.lvl === lvl);
+    const nG = quick ? 6 : 12, nGen = quick ? 2 : 4, nV = quick ? 4 : 8, nR = quick ? 1 : 2, nL = quick ? 1 : 2;
+    const pages = [];
+    const gBank = pickFresh(bank('grammar'), nG - nGen);
+    const grammar = shuffle(gBank.concat(genGrammar(lvl, nG - gBank.length)));
+    grammar.forEach(q => pages.push({ sec: 'grammar', items: [prepQ(q)], src: q }));
+    pickFresh(bank('vocab'), nV).forEach(q => pages.push({ sec: 'vocab', items: [prepQ(q)], src: q }));
+    pickFresh(bank('reading'), nR).forEach(p => pages.push({ sec: 'reading', passage: p, items: p.qs.map(prepQ), src: p }));
+    const lis = pickFresh(bank('listening'), nL);
+    if (['A1', 'A2'].includes(lvl) || lis.length < nL) { const g = genListening(lvl); if (g.qs[0].opts) lis.push(g); }
+    lis.forEach(p => pages.push({ sec: 'listening', passage: p, items: p.qs.map(prepQ), src: p, plays: 0 }));
+    return pages;
+  }
+  function buildPlacementBlock(lvl) {
+    const B = window.TestBank || {};
+    const g = pickFresh((B.grammar || []).filter(x => x.lvl === lvl), 3).concat(genGrammar(lvl, 1));
+    const v = pickFresh((B.vocab || []).filter(x => x.lvl === lvl), 2);
+    return shuffle(g).map(q => ({ sec: 'grammar', items: [prepQ(q)], src: q, lvl })).concat(v.map(q => ({ sec: 'vocab', items: [prepQ(q)], src: q, lvl })));
+  }
+
+  VIEWS.tests = function () {
+    const hist = store.get('testHistory', []);
+    const hasBank = !!(window.TestBank && window.TestBank.grammar);
+    let h = '<h1>📝 Level tests</h1><p class="hint">CEFR-aligned practice tests (A1 → C1). Different questions every time – many are generated fresh, and the rest rotate so you don\'t see repeats until you\'ve seen everything.</p>';
+    if (!hasBank) h += '<div class="box warn">The test question files are missing. Make sure test-bank-gv.js and test-bank-rl.js were uploaded.</div>';
+    h += '<div class="card"><h3>🧭 Not sure where you are?</h3><p class="hint">Placement test: ~5–15 min, grammar & vocabulary only. It climbs level by level and stops when it gets too hard.</p><a class="btn block" href="#test/place">Start placement test</a></div>';
+    h += '<h2>Full level tests</h2><p class="hint">Grammar · Vocabulary · Reading · Listening. <b>Pass</b> = 60% overall and at least 50% in every section (similar to official exams).</p>';
+    LEVELS.forEach(l => {
+      const mine = hist.filter(r => r.level === l && r.mode !== 'place');
+      const last = mine[0], passed = mine.some(r => r.pass);
+      h += '<div class="card"><div class="row"><div class="grow"><h3>' + l + (passed ? ' ✅' : '') + '</h3><p class="hint" style="margin:0">' + esc(LEVEL_INFO[l]) + '</p>' +
+        (last ? '<p class="hint" style="margin:4px 0 0">Last: <b>' + Math.round(last.score * 100) + '%</b> ' + (last.pass ? '– PASS' : '– not yet') + ' · ' + new Date(last.at).toLocaleDateString() + '</p>' : '') + '</div></div>' +
+        '<div class="row" style="margin-top:8px"><a class="btn small grow" href="#test/' + l + '/full">Full test (~20 min)</a><a class="btn alt small" href="#test/' + l + '/quick">Quick (~8 min)</a></div></div>';
+    });
+    if (hist.length) {
+      h += '<h2>📈 Your history</h2><div class="card">' + hist.slice(0, 30).map((r, i) => '<div class="saved-word" data-hist="' + i + '"><div class="grow"><b>' + (r.mode === 'place' ? 'Placement → ' + r.level : r.level + ' ' + (r.mode === 'quick' ? 'quick' : 'full')) + '</b> <span class="hint">' + new Date(r.at).toLocaleDateString() + '</span></div><b style="color:' + (r.pass ? 'var(--ok)' : 'var(--bad)') + '">' + (r.mode === 'place' ? r.level : (r.pass ? 'PASS ' : 'FAIL ') + Math.round(r.score * 100) + '%') + '</b></div>').join('') + '</div>';
+    }
+    h += '<p class="hint" style="margin-top:16px">These are practice tests modeled on CEFR descriptors – a good real-world estimate, but not an official certificate. For an official result, the DELE or SIELE exams are the recognized ones.</p>';
+    view.innerHTML = h;
+  };
+
+  VIEWS.test = function (lvl, mode) {
+    const placement = lvl === 'place';
+    if (!placement && !LEVELS.includes(lvl)) return go('tests');
+    if (!window.TestBank || !window.TestBank.grammar) { toast('Test questions not found'); return go('tests'); }
+    const st = { pages: placement ? buildPlacementBlock('A1') : buildTest(lvl, mode === 'quick'), i: 0, answers: {}, placeLvl: 0, placeResults: [], t0: Date.now() };
+    onCleanup(() => TTS.stop());
+
+    function header() {
+      const total = st.pages.length, pct = Math.round(100 * st.i / total);
+      return '<div class="topbar"><button class="back" data-x="quit">✕</button><div class="t"><b>' + (placement ? 'Placement test · ' + LEVELS[st.placeLvl] : lvl + ' ' + (mode === 'quick' ? 'quick test' : 'test')) + '</b><small>' + SECTIONS[st.pages[st.i].sec] + ' · ' + (st.i + 1) + ' / ' + total + '</small></div></div>' +
+        '<div style="height:8px;background:#e7e3f3;border-radius:9px;overflow:hidden;margin-bottom:10px"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#6741d9,#339af0)"></div></div>';
+    }
+    function render() {
+      const pg = st.pages[st.i];
+      let h = header();
+      if (pg.sec === 'reading') h += '<div class="card"><h3>' + esc(pg.passage.title) + '</h3><div style="white-space:pre-wrap;font-size:17px">' + esc(pg.passage.text) + '</div></div>';
+      if (pg.sec === 'listening') {
+        h += '<div class="card" style="text-align:center"><h3>🎧 ' + esc(pg.passage.title) + '</h3><p class="hint">Listen carefully – you can play it up to 2 times. The text is hidden, like in a real exam.</p>' +
+          '<button class="btn" data-x="play" ' + (pg.plays >= 2 ? 'disabled' : '') + '>▶ Play (' + (2 - pg.plays) + ' left)</button></div>';
+      }
+      pg.items.forEach((q, k) => {
+        h += '<div class="card"><p style="font-size:18px;margin-top:0"><b>' + esc(q.q) + '</b></p>' + q.opts.map((o, j) => {
+          const sel = st.answers[st.i + '.' + k] === j;
+          return '<button class="btn ' + (sel ? '' : 'alt') + ' block" style="justify-content:flex-start;text-align:left;margin:6px 0;font-weight:600" data-ans="' + k + '.' + j + '">' + esc(o) + '</button>';
+        }).join('') + '</div>';
+      });
+      const done = pg.items.every((q, k) => st.answers[st.i + '.' + k] != null);
+      h += '<div class="row" style="margin:12px 0 20px"><button class="btn alt" data-x="skip">Skip</button><button class="btn grow" data-x="next" ' + (done ? '' : 'disabled') + '>' + (st.i === st.pages.length - 1 ? 'Finish ✓' : 'Next ➜') + '</button></div>';
+      view.innerHTML = h; window.scrollTo(0, 0);
+    }
+    async function play(pg) {
+      if (pg.plays >= 2) return;
+      pg.plays++; render();
+      const rate = { A1: 0.85, A2: 0.9, B1: 0.95, B2: 1, C1: 1.05 }[pg.passage.lvl || lvl] || 1;
+      for (const ln of pg.passage.lines) {
+        if (location.hash.indexOf('#test') !== 0) return;
+        await TTS.speak(ln.t, { pitch: ln.v === 'm' ? 0.85 : 1.2, rate, voiceIndex: ln.v === 'm' ? 1 : 0 });
+        await sleep(350);
+      }
+    }
+    function scorePages(pages, offset) {
+      const bySec = {}; const wrong = [];
+      pages.forEach((pg, pi) => pg.items.forEach((q, k) => {
+        const s = bySec[pg.sec] = bySec[pg.sec] || { right: 0, total: 0 };
+        const ans = st.answers[(pi + offset) + '.' + k];
+        s.total++; if (ans === q.a) s.right++; else wrong.push({ q, ans, pg });
+      }));
+      return { bySec, wrong };
+    }
+    function next() {
+      TTS.stop();
+      if (st.i < st.pages.length - 1) { st.i++; render(); return; }
+      if (placement) return placementStep();
+      finish();
+    }
+    function placementStep() {
+      // score the latest level block (the last 6 pages)
+      const start = st.pages.findIndex(p => p.lvl === LEVELS[st.placeLvl]);
+      const block = st.pages.slice(start);
+      const { bySec } = scorePages(block, start);
+      const right = Object.values(bySec).reduce((a, s) => a + s.right, 0), total = Object.values(bySec).reduce((a, s) => a + s.total, 0);
+      st.placeResults.push({ lvl: LEVELS[st.placeLvl], right, total });
+      const ok = right / total >= 0.67;
+      if (ok && st.placeLvl < LEVELS.length - 1) {
+        st.placeLvl++; st.pages = st.pages.concat(buildPlacementBlock(LEVELS[st.placeLvl])); st.i++; render(); return;
+      }
+      finishPlacement();
+    }
+    function finishPlacement() {
+      markSeen(st.pages.map(p => p.src));
+      const passedLv = st.placeResults.filter(r => r.right / r.total >= 0.67).map(r => r.lvl);
+      const est = passedLv.length ? passedLv[passedLv.length - 1] : 'Below A1';
+      const nextLv = LEVELS[Math.min(LEVELS.length - 1, LEVELS.indexOf(est) + 1)];
+      const hist = store.get('testHistory', []);
+      hist.unshift({ at: Date.now(), level: est, mode: 'place', score: 0, pass: est !== 'Below A1', detail: st.placeResults });
+      store.set('testHistory', hist.slice(0, 200));
+      let h = '<div class="topbar"><button class="back" data-x="home">‹</button><div class="t"><b>Placement result</b></div></div>';
+      h += '<div class="hero" style="text-align:center"><div style="font-size:15px">Estimated level (grammar & vocabulary)</div><div style="font-size:52px;font-weight:900">' + esc(est) + '</div><div>' + esc(LEVEL_INFO[est] || '') + '</div></div>';
+      h += '<div class="card">' + st.placeResults.map(r => '<div class="saved-word"><b>' + r.lvl + '</b><span>' + r.right + ' / ' + r.total + ' ' + (r.right / r.total >= 0.67 ? '✅' : '❌') + '</span></div>').join('') + '</div>';
+      h += '<div class="box info">Next step: take the full <b>' + esc(est === 'Below A1' ? 'A1' : est) + '</b> test to confirm with reading & listening, then try <b>' + esc(est === 'Below A1' ? 'A1' : nextLv) + '</b>.</div>';
+      h += '<a class="btn block" href="#tests">Back to tests</a>';
+      view.innerHTML = h; bump('practiced');
+    }
+    function finish() {
+      markSeen(st.pages.map(p => p.src));
+      const { bySec, wrong } = scorePages(st.pages, 0);
+      const right = Object.values(bySec).reduce((a, s) => a + s.right, 0), total = Object.values(bySec).reduce((a, s) => a + s.total, 0);
+      const score = right / total;
+      const secPass = Object.keys(bySec).every(k => bySec[k].right / bySec[k].total >= PASS_SECTION);
+      const pass = score >= PASS_OVERALL && secPass;
+      const mins = Math.max(1, Math.round((Date.now() - st.t0) / 60000));
+      const hist = store.get('testHistory', []);
+      hist.unshift({ at: Date.now(), level: lvl, mode: mode === 'quick' ? 'quick' : 'full', score, pass, sections: bySec });
+      store.set('testHistory', hist.slice(0, 200));
+      bump('practiced');
+      let h = '<div class="topbar"><button class="back" data-x="home">‹</button><div class="t"><b>' + lvl + ' result</b><small>' + mins + ' min</small></div></div>';
+      h += '<div class="hero" style="text-align:center;background:' + (pass ? 'linear-gradient(135deg,#2b8a3e,#1098ad)' : 'linear-gradient(135deg,#495057,#364fc7)') + '"><div style="font-size:46px;font-weight:900">' + (pass ? 'PASS ✅' : 'NOT YET') + '</div><div style="font-size:22px">' + Math.round(score * 100) + '% · ' + right + ' / ' + total + ' correct</div>' +
+        '<div style="font-size:14px;opacity:.9;margin-top:4px">Pass = 60% overall + at least 50% in every section</div></div>';
+      h += '<div class="card">' + Object.keys(SECTIONS).filter(k => bySec[k]).map(k => {
+        const s = bySec[k], p = s.right / s.total, ok = p >= PASS_SECTION;
+        return '<div style="margin:8px 0"><div class="row"><b class="grow">' + SECTIONS[k] + '</b><span>' + s.right + '/' + s.total + ' ' + (ok ? '✅' : '❌') + '</span></div><div style="height:8px;background:#e7e3f3;border-radius:9px;overflow:hidden"><div style="height:100%;width:' + Math.round(p * 100) + '%;background:' + (ok ? '#2b8a3e' : '#e03131') + '"></div></div></div>';
+      }).join('') + '</div>';
+      if (pass && LEVELS.indexOf(lvl) < LEVELS.length - 1) h += '<div class="box ok">🎉 ¡Felicidades! You\'re solid at ' + lvl + '. Try the <a href="#test/' + LEVELS[LEVELS.indexOf(lvl) + 1] + '/full">' + LEVELS[LEVELS.indexOf(lvl) + 1] + ' test</a> next.</div>';
+      if (!pass) h += '<div class="box tip">Review the mistakes below, practice for a few days, and retake it – you\'ll get different questions.</div>';
+      if (wrong.length) {
+        h += '<h2>🔍 Review your mistakes (' + wrong.length + ')</h2>';
+        wrong.forEach(w => {
+          h += '<div class="card"><p style="margin-top:0"><b>' + esc(w.q.q) + '</b></p>' + (w.pg.passage ? '<p class="hint">from: ' + esc(w.pg.passage.title) + '</p>' : '') +
+            (w.ans != null ? '<p>❌ You: ' + esc(w.q.opts[w.ans]) + '</p>' : '<p>⏭ Skipped</p>') + '<p>✅ Answer: <b>' + esc(w.q.opts[w.q.a]) + '</b></p>' + (w.q.why ? '<p class="hint">' + esc(w.q.why) + '</p>' : '') + '</div>';
+        });
+      }
+      const lp = st.pages.filter(p => p.sec === 'listening');
+      if (lp.length) h += '<h2>🎧 Listening transcripts</h2>' + lp.map(p => '<div class="card"><b>' + esc(p.passage.title) + '</b>' + p.passage.lines.map(l => '<p style="margin:4px 0">' + tappable(l.t, {}) + '</p>').join('') + '</div>').join('');
+      h += '<a class="btn block" href="#tests" style="margin-bottom:20px">Back to tests</a>';
+      view.innerHTML = h; window.scrollTo(0, 0);
+    }
+    view.onclick = e => {
+      const a = e.target.closest('[data-ans]');
+      if (a) { const [k, j] = a.dataset.ans.split('.').map(Number); st.answers[st.i + '.' + k] = j; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+      const x = e.target.closest('[data-x]'); if (!x) return;
+      const act = x.dataset.x;
+      if (act === 'play') play(st.pages[st.i]);
+      if (act === 'next') next();
+      if (act === 'skip') next();
+      if (act === 'home') go('tests');
+      if (act === 'quit' && confirm('Leave this test? Your answers won\'t be saved.')) go('tests');
+    };
+    render();
   };
 
   /* =========================================================

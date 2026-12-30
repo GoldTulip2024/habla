@@ -14,7 +14,7 @@
     desc: 'Don Fernando finds María alone on the street and offers her a home. Practice scene inspired by the 1995 Mexican telenovela.',
     chars: [
       { name: 'Don Fernando', color: '#5f3dc4', emoji: '👴', pitch: 0.75, rate: 0.95 },
-      { name: 'María', color: '#d6336c', emoji: '👩🏽', pitch: 1.25, rate: 1.05 }
+      { name: 'María', color: '#6741d9', emoji: '👩🏽', pitch: 1.25, rate: 1.05 }
     ],
     lines: [
       { s: 'Don Fernando', es: 'Oye, muchacha, ¿qué haces aquí en la calle tan tarde?', en: 'Hey, girl, what are you doing here in the street so late?',
@@ -47,7 +47,7 @@
     desc: 'María meets Don Fernando\'s spoiled son for the first time – and she doesn\'t let him push her around. Inspired by the telenovela.',
     chars: [
       { name: 'Luis Fernando', color: '#1c7ed6', emoji: '🧑🏻', pitch: 0.85, rate: 1.0 },
-      { name: 'María', color: '#d6336c', emoji: '👩🏽', pitch: 1.25, rate: 1.05 }
+      { name: 'María', color: '#6741d9', emoji: '👩🏽', pitch: 1.25, rate: 1.05 }
     ],
     lines: [
       { s: 'Luis Fernando', es: '¿Y tú quién eres? ¿La nueva sirvienta?', en: 'And who are you? The new maid?',
@@ -77,8 +77,8 @@
     emoji: '🌹', level: 'Avanzado', focus: 'subjunctive · si + past subjunctive · ir a',
     desc: 'The famous villain Soraya Montenegro finds María in the house and explodes with jealousy. Soraya is one of the most famous telenovela villains ever! Inspired by the telenovela.',
     chars: [
-      { name: 'Soraya', color: '#c92a2a', emoji: '💃🏻', pitch: 1.4, rate: 1.12 },
-      { name: 'María', color: '#d6336c', emoji: '👩🏽', pitch: 1.2, rate: 1.05 },
+      { name: 'Soraya', color: '#1864ab', emoji: '💃🏻', pitch: 1.4, rate: 1.12 },
+      { name: 'María', color: '#6741d9', emoji: '👩🏽', pitch: 1.2, rate: 1.05 },
       { name: 'Luis Fernando', color: '#1c7ed6', emoji: '🧑🏻', pitch: 0.85, rate: 1.0 }
     ],
     lines: [
@@ -110,7 +110,7 @@
     desc: 'An American guy named Sam shows up at Ana and Lola\'s apartment. Their neighbor Pablo is jealous. Inspired by "Extra en Español" – rewritten in Latin American Spanish (the real show is filmed in Spain).',
     chars: [
       { name: 'Ana', color: '#4c6ef5', emoji: '👱🏻‍♀️', pitch: 1.15, rate: 1.0 },
-      { name: 'Lola', color: '#ae3ec9', emoji: '👩🏻‍🦰', pitch: 1.3, rate: 1.08 },
+      { name: 'Lola', color: '#845ef7', emoji: '👩🏻‍🦰', pitch: 1.3, rate: 1.08 },
       { name: 'Sam', color: '#2f9e44', emoji: '🧑🏼', pitch: 0.9, rate: 0.85 },
       { name: 'Pablo', color: '#1971c2', emoji: '🧔🏻', pitch: 0.8, rate: 1.05 }
     ],
@@ -146,7 +146,7 @@
     emoji: '🛍️', level: 'Básico', focus: 'usted commands · quedar · costar',
     desc: 'Lola takes Sam shopping because his shirt is "horrible". Inspired by "Extra en Español", rewritten in Mexican Spanish.',
     chars: [
-      { name: 'Lola', color: '#ae3ec9', emoji: '👩🏻‍🦰', pitch: 1.3, rate: 1.08 },
+      { name: 'Lola', color: '#845ef7', emoji: '👩🏻‍🦰', pitch: 1.3, rate: 1.08 },
       { name: 'Sam', color: '#2f9e44', emoji: '🧑🏼', pitch: 0.9, rate: 0.85 },
       { name: 'Vendedora', color: '#1098ad', emoji: '👩🏾‍💼', pitch: 1.1, rate: 1.0 }
     ],
@@ -222,7 +222,7 @@
     chars: [
       { name: 'Taquero', color: '#c2255c', emoji: '👨🏽‍🍳', pitch: 0.8, rate: 1.1 },
       { name: 'Diego', color: '#1c7ed6', emoji: '🧑🏽', pitch: 0.95, rate: 1.05 },
-      { name: 'Valeria', color: '#d6336c', emoji: '👩🏻', pitch: 1.25, rate: 1.05 }
+      { name: 'Valeria', color: '#6741d9', emoji: '👩🏻', pitch: 1.25, rate: 1.05 }
     ],
     lines: [
       { s: 'Taquero', es: '¡Buenas! ¿Qué les damos, jóvenes?', en: 'Hi there! What can we get you, young folks?',
@@ -254,7 +254,7 @@
     emoji: '☕', level: 'Intermedio', focus: 'preterite vs imperfect · usted in Colombia · reported speech',
     desc: 'Doña Rosa tells her neighbor the juicy gossip from last night. Colombian Spanish, where people use "usted" even with friends.',
     chars: [
-      { name: 'Doña Rosa', color: '#862e9c', emoji: '👵🏽', pitch: 1.05, rate: 1.0 },
+      { name: 'Doña Rosa', color: '#5f3dc4', emoji: '👵🏽', pitch: 1.05, rate: 1.0 },
       { name: 'Camila', color: '#0c8599', emoji: '👩🏽‍🦱', pitch: 1.25, rate: 1.05 }
     ],
     lines: [
@@ -318,7 +318,7 @@
 
   /* ---------- Video call partners (offline mode) ---------- */
   const PARTNERS = [
-    { id: 'sofia', name: 'Sofía', from: 'Ciudad de México 🇲🇽', emoji: '👩🏽', color: '#d6336c', pitch: 1.2, rate: 0.95, accent: 'es-MX',
+    { id: 'sofia', name: 'Sofía', from: 'Ciudad de México 🇲🇽', emoji: '👩🏽', color: '#6741d9', pitch: 1.2, rate: 0.95, accent: 'es-MX',
       bio: '28 · barista in Coyoacán · loves tacos, telenovelas and her cat Frida',
       praise: ['¡Qué padre!', '¡Órale, muy bien!', '¡Qué bonito!', '¡Ay, qué chido!', '¡Me encanta!'],
       hello: '¡Hola! ¿Cómo estás? Soy Sofía, de la Ciudad de México. Qué gusto platicar contigo.' },

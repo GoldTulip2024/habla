@@ -376,6 +376,179 @@ manches|interj|🇲🇽 "¡No manches!" = No way!
 vale|interj|🇪🇸 okay (Spain)
 unidos|adj|united · Estados Unidos = United States
 estados|n|states
+abuela|n|grandmother
+abuelita|n|grandma (affectionate)
+además|adv|besides, also
+aeropuerto|n|airport
+alergias|n|allergies
+alguna|adj|some, any · "¿Alguna vez…?" = Have you ever…?
+alto|adj|tall, high
+alérgico|adj|allergic
+amable|adj|kind
+amor|n|love · also "dear/honey"
+animales|n|animals
+antibiótico|n|antibiotic
+arroz|n|rice
+atajo|n|shortcut
+azúcar|n|sugar
+biblioteca|n|library
+boca|n|mouth
+boda|n|wedding
+boleto|n|ticket (LatAm)
+bosque|n|forest
+béisbol|n|baseball
+cada|adj|each, every
+cafecito|n|a little coffee (affectionate, very LatAm)
+café|n|coffee
+cara|n|face
+cariñosa|adj|affectionate
+carrera|n|race / university degree / career
+cartas|n|letters / cards
+celular|n|cell phone (LatAm)
+chapulines|n|🇲🇽 grasshoppers (a snack in Oaxaca!)
+chistoso|adj|funny
+cinturón|n|belt / seatbelt
+clase|n|class
+cliente|n|customer, client
+clima|n|weather / climate
+compañero|n|classmate, coworker, partner
+contentos|adj|happy, pleased
+control|n|control / checkpoint (airport security)
+correo|n|mail / email
+cosas|n|things
+cuatro|num|four
+debajo|adv|underneath · "debajo de" = under
+delicioso|adj|delicious
+dentro|adv|inside · "por dentro" = on the inside
+derecho|adv|straight ahead · also: right (legal) · "a la derecha" = to the right
+despacito|adv|slowly, gently
+diciembre|n|December
+diez|num|ten
+directiva|adj|board (of directors) · "junta directiva"
+diseño|n|design
+doctor|n|doctor · in Colombia also a respectful title for a boss
+doctora|n|doctor (f)
+domingos|n|Sundays
+eme|n|the letter M
+emergencias|n|emergencies
+emocionado|adj|excited
+enero|n|January
+equipo|n|team / equipment
+erre|n|the letter R
+escándalo|n|racket, commotion, scandal
+facturas|n|invoices, bills
+famosa|adj|famous (f)
+famoso|adj|famous
+farmacia|n|pharmacy
+fiebre|n|fever
+fiesta|n|party
+final|n|end · "al final" = at the end
+flan|n|flan (caramel custard)
+florero|n|vase
+fluidez|n|fluency
+fondo|n|back, bottom · "al fondo" = at the back
+garganta|n|throat
+grave|adj|serious (illness, problem)
+hermana|n|sister
+hermano|n|brother
+hermanos|n|brothers / siblings
+hora|n|hour, time · "¿Qué hora es?"
+horas|n|hours
+imposible|adj|impossible
+infección|n|infection
+inflamada|adj|swollen, inflamed
+informe|n|report
+izquierda|n|left · "a la izquierda" = to the left
+jamaica|n|🇲🇽 hibiscus (agua de jamaica = hibiscus drink)
+jardín|n|garden
+jefe|n|boss
+jugador|n|player
+juntos|adj|together
+juro|v|I swear (from jurar)
+justo|adj|fair / just, exactly
+kilos|n|kilos
+lado|n|side
+leal|adj|loyal
+lejos|adv|far
+lenta|adj|slow (f)
+letra|n|letter (of the alphabet) / handwriting / song lyrics
+libro|n|book
+libros|n|books
+liebre|n|hare
+limonada|n|lemonade
+lista|adj|ready (estar lista) / smart (ser lista)
+lotería|n|lottery
+maratón|n|marathon
+maravilla|n|wonder · "¡Qué maravilla!" = How wonderful!
+media|adj|half · "y media" = half past
+medicina|n|medicine
+mensaje|n|message
+mesa|n|table
+mesero|n|waiter (LatAm)
+milagro|n|miracle
+millones|n|millions
+mostrador|n|counter (check-in desk)
+nerviosa|adj|nervous (f)
+nervioso|adj|nervous
+nombre|n|name
+nomás|adv|🌎 just, go ahead ("Suba nomás" = go ahead and get in) – very LatAm
+normalmente|adv|normally, usually
+noticias|n|news
+nuestra|adj|our (f)
+nuestro|adj|our
+nueve|num|nine
+ocho|num|eight
+ocupado|adj|busy
+once|num|eleven
+oportunidad|n|opportunity, chance
+orgulloso|adj|proud
+papeles|n|papers, documents
+pasaporte|n|passport
+pe|interj|🇵🇪 Peruvian tag word (from "pues"): "No se preocupe, pe"
+pedazos|n|pieces
+pegamento|n|glue
+pelota|n|ball
+pena|n|sorrow · 🇨🇴 "¡Qué pena!" = I'm so sorry / how embarrassing
+penicilina|n|penicillin
+persona|n|person
+personas|n|people
+pollo|n|chicken
+poquito|adj|a little bit
+posada|n|🇲🇽 Christmas posada party / inn
+posible|adj|possible
+postre|n|dessert
+primero|adv|first
+privado|adj|private · "en privado" = in private
+próximo|adj|next
+raro|adj|strange, weird
+repente|adv|"de repente" = suddenly
+rápida|adj|fast (f)
+rápido|adj|fast, quickly
+sala|n|living room
+secretaria|n|secretary
+secreto|n|secret
+seis|num|six
+siguiente|adj|next, following
+sillón|n|armchair
+sofá|n|sofa, couch
+sol|n|sun
+soles|n|🇵🇪 soles (Peruvian currency)
+sorprendente|adj|surprising
+suficiente|adj|enough
+tamales|n|tamales
+tanto|adv|so much
+tarea|n|homework, task
+tarjetas|n|cards
+tintico|n|🇨🇴 a little black coffee (Colombia)
+todavía|adv|still, yet
+tonta|adj|silly, dumb (f)
+tortuga|n|turtle, tortoise
+trabajadora|adj|hard-working (f)
+tráfico|n|traffic
+tío|n|uncle
+veinte|num|twenty
+verbos|n|verbs
+único|adj|only, unique
 problema|n|problem
 `;
   const DICT = {};
@@ -428,8 +601,6 @@ problema|n|problem
   /* Spain-only words – flagged so you can stick to Latin American Spanish */
   const SPAIN = {
     vale: 'Spain: "okay". In Latin America say "está bien", "sale" (🇲🇽), "dale" (🇦🇷🇨🇴) or "ok".',
-    tío: 'Spain slang for "dude". In Latin America "tío" just means uncle.',
-    tía: 'Spain slang for "girl/chick". In Latin America "tía" just means aunt.',
     guay: 'Spain: "cool". Latin America: chido (🇲🇽), chévere, bacano.',
     mola: 'Spain: "it\'s cool". Latin America: está padre / está chévere.',
     coche: 'Spain: "car". Latin America: carro / auto.',

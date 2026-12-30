@@ -9,7 +9,8 @@ A phone web-app (PWA) for learning Latin American Spanish grammar. No build step
 | app.js | All screens: scenes, videos, video call, verbs, settings |
 | grammar.js | Verb conjugator + "which tense is this & why" engine + practice generator |
 | lexicon.js | Offline dictionary, Latin American slang notes, Spain-only word warnings |
-| lessons.js | Built-in scenes, YouTube library, video-call partners & topics |
+| lessons.js, more-lessons.js | Built-in scenes, YouTube library, video-call partners & topics |
+| test-bank-gv.js, test-bank-rl.js | CEFR level-test questions (grammar, vocabulary, reading, listening) |
 | ai.js + anthropic-sdk.js | Optional AI helper (official Anthropic SDK, bundled) |
 | manifest.json, sw.js, icon-*.png | Makes it installable on the home screen and work offline |
 

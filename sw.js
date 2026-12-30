@@ -1,7 +1,7 @@
 /* Offline support. Always tries the network first so updates show up right away,
    and falls back to the saved copy when you're offline. */
-const CACHE = 'habla-v3';
-const FILES = ['./', './index.html', './styles.css', './app.js', './grammar.js', './lexicon.js', './lessons.js', './ai.js', './anthropic-sdk.js', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable.png'];
+const CACHE = 'habla-v4';
+const FILES = ['./', './index.html', './styles.css', './app.js', './grammar.js', './lexicon.js', './lessons.js', './more-lessons.js', './test-bank-gv.js', './test-bank-rl.js', './ai.js', './anthropic-sdk.js', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
