@@ -619,7 +619,7 @@
       '<p class="hint">Shortcut: in the YouTube app tap <b>Share → Habla</b> (works after you install this app to your home screen).</p></div>';
     const mine = myVideos();
     if (mine.length) {
-      h += '<h2>⭐ My videos</h2>' + mine.map(v => '<a class="card vid-card" style="text-decoration:none;color:inherit" href="#video/id/' + v.id + '"><div class="thumb" style="background-image:url(https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg)"></div><div class="grow"><h3>' + esc(v.title) + '</h3><p class="hint">' + (store.get('tr.' + v.id) ? '✅ tappable subtitles' : 'YouTube captions') + '</p></div></a>').join('');
+      h += '<h2>⭐ My videos</h2>' + mine.map(v => '<a class="card vid-card" style="text-decoration:none;color:inherit" href="#video/id/' + v.id + '"><div class="thumb" style="background-image:url(https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg)"></div><div class="grow"><h3>' + esc(v.title) + '</h3><p class="hint">' + (store.get('tr.' + v.id) ? '✅ tappable subtitles' : 'YouTube captions') + '</p></div><button class="round" data-delvid="' + v.id + '" aria-label="Remove video" title="Remove">🗑</button></a>').join('');
     }
     L.VIDEO_CATS.forEach(cat => {
       h += '<h2>' + cat.emoji + ' ' + esc(cat.name) + '</h2>';
@@ -630,6 +630,15 @@
       });
     });
     view.innerHTML = h;
+    view.onclick = e => {
+      const d = e.target.closest('[data-delvid]'); if (!d) return;
+      e.preventDefault(); e.stopPropagation();
+      const v = myVideos().find(x => x.id === d.dataset.delvid);
+      if (!confirm('Remove “' + (v ? v.title : 'this video') + '” from My videos?')) return;
+      store.set('myvideos', myVideos().filter(x => x.id !== d.dataset.delvid));
+      localStorage.removeItem('habla.tr.' + d.dataset.delvid);
+      toast('🗑 Video removed'); route();
+    };
     const open = () => {
       const raw = $('#yt-in').value; const id = ytId(raw);
       if (!id) return toast('That doesn\'t look like a YouTube link');
